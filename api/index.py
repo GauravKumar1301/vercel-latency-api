@@ -20,7 +20,12 @@ class RequestData(BaseModel):
     threshold_ms: float
 
 # Load telemetry data once
-with open("q-vercel-latency.json") as f:
+import os
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+file_path = os.path.join(BASE_DIR, "..", "q-vercel-latency.json")
+
+with open(file_path) as f:
     telemetry = json.load(f)
 
 @app.post("/")
